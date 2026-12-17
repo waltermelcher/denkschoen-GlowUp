@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Arrow from '../../components/Arrow.astro';
+import hero from '../../assets/business-hero.jpg';
+import b1 from '../../assets/business-1.jpg';
+import b2 from '../../assets/business-2.jpg';
+import b3 from '../../assets/business-3.jpg';
+const lorem = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla euismod condimentum felis vitae efficitur. Sed vel dictum quam, at blandit leo.';
+const items = [
+  { t: 'Organisationsentwicklung', img: b1 },
+  { t: 'Teamentwicklung', img: b2 },
+  { t: 'Mentoring für Führungskräfte', img: b3 },
+];
+---
+<!-- Seite existiert im Original (Sitemap), ist aber nicht verlinkt und enthält Platzhaltertext. -->
+<Base title="Business Coaching" overlayHeader noindex>
+  <PageHero eyebrow="Business" title="Coaching im Business-Context" subtitle={lorem} image={hero} imageAlt="Heller Arbeitsplatz mit grünem Sofa und Pflanzen">
+    <a class="btn btn--light reveal" style="--d:.3s;margin-top:1.5rem" href="#">Button <Arrow /></a>
+  </PageHero>
+  <section class="section">
+    <div class="wrap b-grid">
+      {items.map((it, i) => (
+        <article class="b-card reveal" style={`--d:${i * 0.08}s`}>
+          <div class="b-card__img"><Image src={it.img} alt="" widths={[400, 768]} sizes="(min-width: 960px) 33vw, 90vw" class="img-cover" /></div>
+          <h3>{it.t}</h3>
+          <p class="muted">{lorem}</p>
+          <a class="link-arrow" href="#">Mehr erfahren <Arrow /></a>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .b-grid { display: grid; gap: 2rem; }
+  @media (min-width: 960px) { .b-grid { grid-template-columns: repeat(3, 1fr); } }
+  .b-card__img { aspect-ratio: 1; border-radius: var(--arch); overflow: hidden; margin-bottom: 1.75rem; }
+  .b-card h3 { font-size: 1.6rem; }
+</style>

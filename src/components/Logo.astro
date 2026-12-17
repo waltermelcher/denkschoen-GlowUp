@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import markSalbei from '../assets/mark-salbei.png';
+import markHell from '../assets/mark-hell.png';
+import wordSalbei from '../assets/wordmark-salbei.png';
+import wordHell from '../assets/wordmark-hell.png';
+interface Props { tone?: 'salbei' | 'hell'; class?: string }
+const { tone = 'salbei', class: cls = '' } = Astro.props;
+const mark = tone === 'hell' ? markHell : markSalbei;
+const word = tone === 'hell' ? wordHell : wordSalbei;
+---
+<span class={`logo ${cls}`}>
+  <Image src={mark} alt="" width={84} class="logo__mark" loading="eager" />
+  <Image src={word} alt="DENK.SCHÖN – Jutta Studer Coaching" width={260} class="logo__word" loading="eager" />
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 0.7rem; }
+  .logo__mark { width: auto; height: 2.6rem; }
+  .logo__word { width: auto; height: 2.05rem; }
+</style>

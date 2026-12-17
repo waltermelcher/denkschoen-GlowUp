@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Arrow from '../components/Arrow.astro';
+import { url } from '../lib/site';
+---
+<Base title="Seite nicht gefunden" noindex>
+  <PageHero eyebrow="404" title="Diese Seite gibt es nicht." subtitle="Vielleicht finden Sie über die Startseite, was Sie suchen.">
+    <a class="btn reveal" style="--d:.3s;margin-top:1rem" href={url('/')}>Zur Startseite <Arrow /></a>
+  </PageHero>
+</Base>

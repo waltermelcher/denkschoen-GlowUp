@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import r1 from '../../assets/reflex-1.jpg';
+import r2 from '../../assets/reflex-2.jpg';
+const folgen = [
+  'Schulprobleme und Lernschwierigkeiten',
+  'Konzentrationsprobleme bspw. Schwierigkeiten sich über einen längeren Zeitraum zu konzentrieren',
+  'innere Unruhe',
+  'fehlende Feinmotorik bspw. beim Schreiben, Schneiden',
+  'Grobmotorik, Gleichgewicht, Springen, Laufen',
+  'Verhaltensprobleme wie Hyperaktivität oder Impulsivität',
+  'emotionale oder soziale Schwierigkeiten bspw. Probleme beim Spielen oder Integration in Gruppen mit Gleichaltrigen',
+  'körperliche Probleme (Haltung/Rücken)',
+  'Schlafprobleme oder auch Einnässen',
+];
+---
+<Base title="Reflex Integration" overlayHeader>
+  <PageHero eyebrow="RelflexIntegrationsTraining" title="Frühkindliche Reflexintegration" image={r1} imageAlt="Kinder fahren auf einem sonnigen Weg Inliner und Laufrad" />
+
+  <section class="section">
+    <div class="wrap split split--wide-text">
+      <div>
+        <p class="lead reveal">Nicht integrierte frühkindliche Reflexe können einige negative Auswirkungen auf die Entwicklung des Kindes haben. Bereits im Mutterleib und im erste Lebensjahr bewegt sich ein Kind nach vorgegebenen Mustern (Reflexen), die vom Stammhirn gesteuert werden. Diese werden in den ersten Jahren in der Regel gehemmt. Verbleiben jedoch Restmuster der sogenannten persistierenden Reflexe, kann das zu Schulproblemen, Verhaltensauffälligkeiten oder unkontrollierbaren Muskelreaktionen führen.</p>
+        <p class="reflex__key reveal" style="--d:.1s">Die frühzeitige Erkennung und Integration der Reflexe ist wichtig, um potenzielle Nebenwirkungen zu minimieren.</p>
+      </div>
+      <div class="card reveal" style="--d:.15s">
+        <h2 class="reflex__h">einige mögliche Nebenwirkungen:</h2>
+        <ul class="list-check">{folgen.map((f) => <li>{f}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sage">
+    <div class="wrap split">
+      <div class="img-soft reflex__img reveal">
+        <Image src={r2} alt="Kind in gelben Gummistiefeln springt in eine Pfütze" widths={[600, 1000, 1600]} sizes="(min-width: 900px) 50vw, 90vw" class="img-cover" />
+      </div>
+      <div>
+        <p class="eyebrow reveal">RelflexIntegrationsTraining</p>
+        <h2 class="reveal" style="--d:.1s">Ablauf ReflexIntegrationsTraining</h2>
+        <p class="reveal" style="--d:.15s">Nach dem Test der persistierenden Reflexe erfolgt die Integration in meiner Praxis im ca. 4 wöchentlichen Abstand. Das Kind erhält außerdem ein jeweils auf den entsprechenden Reflex zugeschnittenes Übungsprogramm für zuhause. Der effiziente und dauerhafte Erfolg ist massgeblich mit abhängig von Kontinuität (tgl. ca. 5 – 10 Minuten) und der Qualität der Durchführung dieser Übungen.</p>
+        <p class="notice reveal" style="--d:.2s"><strong>Rechtlicher Hinweis:</strong><br />RIT®-Reflexintegration ist keine medizinische Behandlung und kann in Krankheitsfällen keine notwendige ärztliche Behandlung ersetzen, aber in Absprache mit Ihrem Arzt eine ideale Ergänzung darstellen.</p>
+      </div>
+    </div>
+  </section>
+  <CTA />
+</Base>
+<style>
+  .reflex__key { font-size: var(--fs-xl); font-weight: 300; color: var(--forest); line-height: 1.4; border-left: 1px solid var(--sand); padding-left: 1.5rem; margin-top: 2.5rem; }
+  .reflex__h { font-size: var(--fs-xl); }
+  .reflex__img { aspect-ratio: 3 / 2; }
+</style>

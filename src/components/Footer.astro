@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-hell.png';
+import { nav, legalNav, url, contact } from '../lib/site';
+const leistungen = nav.find((n) => n.children)!;
+---
+<footer class="site-footer bg-forest">
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__brand">
+      <Image src={logo} alt="DENK.SCHÖN – Jutta Studer Coaching" width={200} />
+    </div>
+    <div>
+      <p class="site-footer__title">Navigation</p>
+      <ul>
+        {nav.map((n) => <li><a href={url(n.href)}>{n.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <p class="site-footer__title">Leistungen</p>
+      <ul>
+        {leistungen.children!.map((c) => <li><a href={url(c.href)}>{c.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <p class="site-footer__title">Kontakt</p>
+      <address>
+        {contact.street}<br />{contact.city}<br /><br />
+        <a href={contact.phoneHref}>{contact.phoneDisplay}</a><br />
+        <a href={`mailto:${contact.email}`}>{contact.email}</a><br />
+        <a href={contact.instagram} target="_blank" rel="noopener">Instagram @just_denk_schoen</a>
+      </address>
+    </div>
+  </div>
+  <div class="wrap site-footer__bottom">
+    <p>©Urheberrecht. Alle Rechte vorbehalten.</p>
+    <ul>{legalNav.map((l) => <li><a href={url(l.href)}>{l.label}</a></li>)}</ul>
+  </div>
+</footer>
+<style>
+  .site-footer { padding: calc(var(--section) * .75) 0 2rem; font-size: .9375rem; }
+  .site-footer a { text-decoration: none; color: rgba(247,243,236,.82); }
+  .site-footer a:hover { color: var(--white); }
+  .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  .site-footer address { font-style: normal; color: rgba(247,243,236,.82); line-height: 1.8; }
+  .site-footer__grid { display: grid; gap: 3rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); padding-bottom: 4rem; }
+  .site-footer__brand img { width: 170px; opacity: .95; }
+  .site-footer__title { font-size: .75rem; letter-spacing: .28em; text-transform: uppercase; color: var(--sand); margin-bottom: 1.25rem; }
+  .site-footer__bottom { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; border-top: 1px solid rgba(247,243,236,.15); padding-top: 1.75rem; font-size: .8125rem; color: rgba(247,243,236,.6); }
+  .site-footer__bottom p { margin: 0; }
+  .site-footer__bottom ul { display: flex; gap: 1.75rem; }
+  @media (min-width: 1000px) { .site-footer__grid { grid-template-columns: 1.1fr 1fr 1.3fr 1.2fr; } }
+</style>

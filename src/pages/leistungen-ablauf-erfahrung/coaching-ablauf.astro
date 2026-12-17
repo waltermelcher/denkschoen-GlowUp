@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Arrow from '../../components/Arrow.astro';
+import Quote from '../../components/Quote.astro';
+import { url } from '../../lib/site';
+import i1 from '../../assets/icon-3.png';
+import i2 from '../../assets/icon-2.png';
+import i3 from '../../assets/icon-1.png';
+---
+<Base title="Coaching Ablauf">
+  <PageHero eyebrow="In drei Schritten" title="Coaching-Ablauf" titleTag="h1" />
+  <section class="section">
+    <div class="wrap">
+      <ol class="steps">
+        <li class="step reveal">
+          <div class="step__icon"><Image src={i1} alt="" width={120} /></div>
+          <span class="step__nr">Schritt 01</span>
+          <h3>Kontakt &amp; Kostenloses Erstgespräch</h3>
+          <p>Der erste Kontakt erfolgt telefonisch oder per Mail.</p>
+          <p>Bei einem unverbindlichen Kennenlerngespräch (max. 30 Minuten) verschaffe ich mir einen Überblick über Ihr Anliegen und Ihre Zielsetzung. Gemeinsam finden wir heraus, ob eine Zusammenarbeit infrage kommt.</p>
+        </li>
+        <li class="step reveal" style="--d:.1s">
+          <div class="step__icon"><Image src={i2} alt="" width={120} /></div>
+          <span class="step__nr">Schritt 02</span>
+          <h3>Coachingprozess</h3>
+          <h4>Erwachsenen Coaching</h4>
+          <p>Vorstellung der nächsten Schritte und Start in die gemeinsame Zusammenarbeit und Transformation</p>
+          <h4>Kinder- und Jugendcoaching</h4>
+          <p>Die erste Sitzung mit Ihrem Kind dient dem persönlichen Kennenlernen. Besonders wichtig ist, dass die Chemie zwischen mir und ihrem Kind stimmt. Nur auf dieser Basis kann eine vertrauensvolle Zusammenarbeit gewährleistet werden. Das Coaching selbst erfolgt i.d.R. ohne die Anwesenheit der Eltern.</p>
+        </li>
+        <li class="step reveal" style="--d:.2s">
+          <div class="step__icon"><Image src={i3} alt="" width={120} /></div>
+          <span class="step__nr">Schritt 03</span>
+          <h3>Abschluss</h3>
+          <p>Das Abschlussgespräch bildet das Ende eines Coachings.</p>
+          <p>Gemeinsam fassen wir die Ergebnisse zusammen und Sie erhalten Tipps für den Alltag.</p>
+        </li>
+      </ol>
+      <p class="center steps__cta reveal"><a class="btn" href={url('/kontakt/')}>Kontakt <Arrow /></a></p>
+    </div>
+  </section>
+  <Quote />
+</Base>
+<style>
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; counter-reset: s; position: relative; }
+  @media (min-width: 960px) {
+    .steps { grid-template-columns: repeat(3, 1fr); }
+    .steps::before { content: ''; position: absolute; top: 4.5rem; left: 16%; right: 16%; height: 1px; background: repeating-linear-gradient(90deg, var(--sage-300) 0 6px, transparent 6px 12px); }
+  }
+  .step { position: relative; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 2.5rem 2rem; }
+  .step__icon { width: 5.5rem; height: 5.5rem; border-radius: 50%; background: var(--sage-50); display: grid; place-items: center; margin-bottom: 1.75rem; border: 1px solid var(--line); position: relative; z-index: 1; }
+  .step__icon :global(img) { width: 2.6rem; height: auto; }
+  .step__nr { font-size: .75rem; letter-spacing: .24em; text-transform: uppercase; color: var(--brass); }
+  .step h3 { margin-top: .5rem; font-size: 1.6rem; }
+  .step h4 { font-size: 1rem; font-weight: 500; color: var(--sage-600); margin: 1.25rem 0 .4rem; letter-spacing: .02em; }
+  .steps__cta { margin-top: 3.5rem; }
+</style>

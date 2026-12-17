@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import img from '../../assets/life-coaching.jpg';
+---
+<Base title="Design your life / Life Coaching">
+  <PageHero eyebrow="Design your life" title="Entfaltung Ihres Potenzials mit <span class='accent'>Life Coaching</span>" />
+  <section class="section">
+    <div class="wrap split">
+      <div class="img-arch life__img reveal">
+        <Image src={img} alt="Stilvoller Stuhl mit Wiener Geflecht im Praxisraum" widths={[500, 900]} sizes="(min-width: 900px) 45vw, 90vw" class="img-cover" />
+      </div>
+      <div>
+        <p class="lead reveal">Stellen sie sich vor, sie haben einen verlässlichen Begleiter an ihrer Seite, der sie auf ihrem Weg zu persönlichem Wachstum und erfülltem Leben unterstützt. Life-Coaching ist eine wertvolle Unterstützung, die dir hilft, klare Visionen für ihr Leben zu entwickeln und die nächsten Schritte zu gehen.</p>
+        <div class="life__block reveal" style="--d:.1s">
+          <h4>Maßgeschneiderte Strategien für ihre persönliche Entwicklung</h4>
+          <p>In meinen Coaching-Sitzungen setze ich auf das, was sie einzigartig macht. Jeder Mensch ist anders - deshalb gestalten wir gemeinsam individuelle Ansätze, die perfekt mit ihren Bedürfnissen abgestimmt sind. Ich bin überzeugt davon, dass jeder die Fähigkeit hat, sein volles Potenzial zu entfalten.</p>
+        </div>
+        <div class="life__block reveal" style="--d:.15s">
+          <h4>Zielsetzung mit nachhaltiger Kraft</h4>
+          <p>Ein zentraler Hebel im Life-Coaching ist die Entwicklung kraftvoller Zielsetzungsstrategien. Gemeinsam erarbeiten wir klare, messbare und realistische Ziele, die sie begeistern und antreiben, ihr volles Potenzial zu entfalten.</p>
+          <p>Sie schaffen eine klare Vision für ihr Leben und erhalten die Motivation konsequent ihre Schritte zu gehen. So verwandeln sie ihre Träume in greifbare Erfolge!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <CTA />
+</Base>
+<style>
+  :global(.accent) { color: var(--sage); }
+  .life__img { aspect-ratio: 3 / 4; max-width: 460px; width: 100%; justify-self: center; }
+  .life__block { margin-top: 2.25rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+  .life__block h4 { color: var(--forest); }
+</style>

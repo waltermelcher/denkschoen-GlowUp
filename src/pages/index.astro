@@ -1,0 +1,282 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Arc from '../components/Arc.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { url, contact, L } from '../lib/site';
+
+import hero from '../assets/hero-praxis.jpg';
+import logo from '../assets/logo-hell.png';
+import portrait from '../assets/portrait-jutta.jpg';
+import baum from '../assets/baum.jpg';
+import bluete from '../assets/bluete.jpg';
+
+const fragen = [
+  'Haben sie das Gefühl, immer alles perfekt machen zu müssen?',
+  'Fühlen sie sich manchmal gestresst oder gereizt?',
+  'Fehlt ihnen die Motivation, um in Bewegung zu kommen?',
+  'Finden sie es schwer, Entscheidungen zu treffen?',
+  'Glauben sie, nicht gut genug zu sein und zweifeln an ihren Fähigkeiten?',
+  'Schränken Ängste sie ein und hindern sie an ihrer Weiterentwicklung?',
+  'Möchten sie wieder die Kontrolle über ihr Leben übernehmen und es selbst nach ihren Wünschen gestalten?',
+  'Haben sie negative Glaubenssätze, die ihr Denken und Handeln beeinflussen?',
+];
+
+const ausbildung = ['NLP Master', 'Hypnose- und Wingwave-Coach', 'Kinder- und Jugendcoach', 'IPE & AMR', 'ReflexIntegration nach FundW und RIT'];
+
+const stimmen = [
+  {
+    name: 'Nicole H.',
+    text: [
+      'Das Coaching mit Jutta war eine transformative Erfahrung. Sie ist unglaublich einfühlsam und versteht es, eine vertrauensvolle und sichere Atmosphäre zu schaffen.',
+      'Von Anfang an fühlte ich mich verstanden und unterstützt. Jutta hat mir geholfen, tief verwurzelte Themen aus meiner Vergangenheit zu erkennen und mich mit viel Geduld und Einfühlungsvermögen durch den Prozess zu führen um alte Blockaden zu lösen.',
+      'Besonders beeindruckend fand ich die verschiedenen Methoden von Jutta wie zum Beispiel Wingwave, das sehr gut bei mir funktioniert hat. Jede Sitzung war gut strukturiert und auf meine individuellen Bedürfnisse abgestimmt.',
+      'Dank der Arbeit mit Jutta fühle ich mich jetzt freier und selbstbewusster. Ich kann sie jedem von ganzem Herzen empfehlen, der bereit ist, sich seinen alten Themen zu stellen und einen positiven Wandel in seinem Leben zu erfahren.',
+    ],
+  },
+  {
+    name: 'Julian A.',
+    text: [
+      'Das Coaching mit Jutta war echt beeindruckend. Sie hat mich mit ihrer unglaublichen Kreativität sehr charmant selbst auf den "Lösungsweg" gleitet und mir dabei in den richtigen Momenten genau den nötigen Schubs bzw. das nötige Werkzeug an die Hand gegeben, dass ich den Weg selbst finden konnte. Auch als ich mich vermeintlich in einer Sackgasse wähnte blieb sie super geduldig und half mir selbst den Weg zu finden. In Summe absolut empfehlenswert! Mir hat das Coaching mit Jutta definitiv langfristig einiges gebracht für meinen persönlichen Weg.',
+    ],
+  },
+  {
+    name: 'Corinna Sch.',
+    text: [
+      'Hallo zusammen, hier ist die Corinna und ich melde mich hier heute aus der Türkei, wo die Jutta mich gecoacht hat zu einem alten Ahnenthema das ich übernommen und das mich mein ganzes Leben begleitet hat und mich eingeschränkt hat – ja die Jutta hat das so toll gemacht, die hat sich so auf mich eingelassen mit so viel Gefühl und ich konnte ihr völlig vertrauen und mich fallen lassen und dieses Thema endlich aufarbeiten und das fühlt sich jetzt so frei an und ich bin einfach so dankbar und kann jetzt viel freier durchs Leben gehen und ich hoffe und wünsche, dass die Jutta noch ganz vielen Menschen so helfen kann wie mir und macht es einfach, tut euch selbst den Gefallen, die Jutta ist perfekt dafür und ja ich danke von ganzem Herzen und schick ihr ganz liebe Grüße.',
+    ],
+  },
+];
+---
+<Base title="Startseite" overlayHeader>
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <Image src={hero} alt="Praxisraum von DENK.SCHÖN mit Eukalyptus auf dem Tisch" widths={[800, 1280, 1600, 2000]} sizes="100vw" loading="eager" fetchpriority="high" class="hero__bg img-cover" />
+    <div class="hero__inner wrap center">
+      <Image src={logo} alt="DENK.SCHÖN – Jutta Studer Coaching" width={420} class="hero__logo reveal" loading="eager" />
+      <h1 class="hero__title reveal" style="--d:.15s">Herzlich Willkommen!</h1>
+      <p class="hero__sub reveal" style="--d:.25s">Coaching und Persönlichkeitsentwicklung</p>
+      <div class="hero__actions reveal" style="--d:.35s">
+        <a class="btn btn--light" href={url('/kontakt/')}>Starte jetzt! <Arrow /></a>
+        <a class="btn hero__ghost" href={url(`${L}/leistungen-im-ueberblick/`)}>Leistungen entdecken</a>
+      </div>
+    </div>
+    <a class="hero__scroll" href="#willkommen" aria-label="Weiter nach unten"><span></span></a>
+  </section>
+
+  <!-- ===== Intro ===== -->
+  <section class="section intro" id="willkommen">
+    <Arc class="intro__arc" size={460} rotate={-30} />
+    <div class="wrap--narrow center">
+      <p class="eyebrow reveal">Willkommen bei DENK.SCHÖN</p>
+      <p class="intro__text reveal" style="--d:.1s">
+        Ich heiße Jutta Studer und bin Coach für Erwachsene, Kinder und Jugendliche. Mit meinem Wissen aus NLP, Wingwave, Hypnose, IPE und Reflexintegration unterstütze ich sie dabei, emotionale Blockaden zu überwinden, ihre Ressourcen zu stärken, limitierende Verhaltensmuster und negative Glaubenssätze aufzulösen und frühkindliche Reflexe zu integrieren. Mein Ziel ist es, sie auf ihrem Weg zu einem erfüllteren und glücklicheren Leben zu begleiten.
+      </p>
+      <p class="intro__claim reveal" style="--d:.2s">Lassen sie uns gemeinsam an ihrer Veränderung arbeiten und die beste Version ihrer selbst erschaffen.</p>
+    </div>
+  </section>
+
+  <!-- ===== Über mich ===== -->
+  <section class="section bg-cream2 about" id="ueber-mich">
+    <div class="wrap split">
+      <div class="about__media reveal">
+        <div class="img-arch about__img">
+          <Image src={portrait} alt="Jutta Studer, Coach bei DENK.SCHÖN" widths={[400, 645]} sizes="(min-width: 900px) 40vw, 90vw" class="img-cover" />
+        </div>
+        <p class="about__badge">Seit über 30 Jahren<br /><strong>Teamleiterin</strong></p>
+      </div>
+      <div>
+        <p class="eyebrow reveal">Jutta Studer</p>
+        <h2 class="reveal" style="--d:.1s">Über mich</h2>
+        <div class="reveal" style="--d:.15s">
+          <p class="lead">Ich bin Jutta Studer, verheiratet und stolze Mutter eines 17-jährigen Sohnes.</p>
+          <p>Seit über 30 Jahren bin ich mit großer Leidenschaft Teamleiterin in einem großen Konzern. Meine Mitarbeiter beschreiben mich als engagierten Leader, die es liebt Menschen in ihrer Entwicklung zu unterstützen und zu fördern.</p>
+          <p>Die COVID-19-Pandemie brachte mich jedoch an meine Grenzen. Die zusätzlichen Aufgaben und Verantwortlichkeiten forderten mich heraus, meinen Alltag neu zu strukturieren und mit Überforderung umzugehen. Gleichzeitig vermisste ich den persönlichen Austausch und Aktivitäten mit Freunden.</p>
+          <p class="about__turn">In dieser schwierigen Zeit begann meine Reise der inneren Heilung.</p>
+          <p>Mit Achtsamkeitsübungen und den Besuchen von Seminaren im Bereich Persönlichkeitsentwicklung begann ich mich selbst besser kennenzulernen und alte Glaubenssätze sowie Verhaltensmuster zu lösen. Schnell wurde mir klar, dass ich zukünftig auch anderen dabei helfen möchte, das Leben zu gestalten, das sie sich wünschen.</p>
+          <p>Ich freue mich darauf, sie auf ihrem Weg zu begleiten, sie mit meiner Erfahrung und Leidenschaft zu unterstützen und gemeinsam positive Veränderung zu schaffen.</p>
+        </div>
+        <div class="about__edu reveal" style="--d:.2s">
+          <p class="about__edu-title">Meine Ausbildung:</p>
+          <ul class="tags">{ausbildung.map((a) => <li>{a}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Transformieren ===== -->
+  <section class="section transform">
+    <div class="wrap split split--wide-text split--reverse">
+      <div class="transform__media reveal">
+        <div class="img-soft transform__img">
+          <Image src={baum} alt="Blick an einem alten Baumstamm hinauf in die Baumkrone" widths={[500, 900, 1200]} sizes="(min-width: 900px) 40vw, 90vw" class="img-cover" />
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow reveal">Ihr Weg</p>
+        <h2 class="reveal" style="--d:.1s">Transformieren Sie <em>IHR</em> Leben</h2>
+        <div class="reveal" style="--d:.15s">
+          <p class="lead">Ich begleite Menschen auf ihrer Reise zu einem transformierten Mindset, bei dem sie emotionale Blockaden loslassen und inneren Fokus finden. Gemeinsam schaffen wir Bewusstheit für den gegenwärtigen Moment, um Achtsamkeit für sich selbst und das Umfeld zu stärken. Mein Ziel ist es, sie dabei zu unterstützen, persönliche und berufliche Träume klar zu definieren und Schritt für Schritt zu verwirklichen.</p>
+          <p>Dank meiner langjährigen Erfahrung als Teamleiterin, meiner Rolle als Mutter eines heute 17-jährigen Sohnes sowie meiner Erfahrungen als zertifizierter Coach (NLP Master, Wingwave und Hypnose) bringe ich bewährte und wissenschaftlich fundierte Werkzeuge mit, um sie auf ihrer individuellen Entwicklungsreise - für nachhaltigen Erfolg und erfülltes Leben - optimal zu begleiten.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Kennen Sie das? ===== -->
+  <section class="section bg-sage">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow reveal">Selbstreflexion</p>
+        <h2 class="reveal" style="--d:.1s">Kennen Sie das?</h2>
+      </div>
+      <ol class="fragen">
+        {fragen.map((f, i) => (
+          <li class="fragen__item reveal" style={`--d:${(i % 4) * 0.07}s`}>
+            <span class="fragen__nr">{String(i + 1).padStart(2, '0')}</span>
+            <p>{f}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="fragen__outro center reveal">Wenn sie sich in einem dieser Punkte wiederfinden, begleite ich sie gerne dabei, diese Hindernisse zu überwinden und ihr volles Potenzial zu entfalten.</p>
+    </div>
+  </section>
+
+  <!-- ===== Was wäre, wenn ===== -->
+  <section class="vision">
+    <div class="vision__media">
+      <Image src={bluete} alt="Distelblüten in sanftem Licht" widths={[800, 1400, 2000]} sizes="100vw" class="img-cover" />
+    </div>
+    <div class="wrap vision__inner">
+      <div class="vision__card reveal">
+        <p class="eyebrow">Was wäre, wenn sie sich vorstellen …</p>
+        <p class="vision__statement">loslassen, entrümpeln, Ballast abwerfen und die <strong>Leichtigkeit des Lebens wiederentdecken</strong></p>
+        <ul class="list-check">
+          <li>Sind sie bereit, den ersten Schritt in Richtung Veränderung zu gehen?</li>
+          <li>Möchten Sie neue Wege gehen und persönlich wachsen?</li>
+        </ul>
+        <p><strong>Als Coach unterstütze ich sie auf diesem Weg</strong> - mit wissenschaftlich fundierten Methoden und als erfahrene Expertin an ihrer Seite.</p>
+        <a class="btn" href={url('/kontakt/')}>Starte jetzt! <Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Testimonials ===== -->
+  <section class="section testimonials">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow reveal">Erfahrungen</p>
+        <h2 class="reveal" style="--d:.1s">Das sagen Klienten:</h2>
+      </div>
+      <div class="t-grid">
+        {stimmen.map((s, i) => (
+          <figure class="t-card reveal" style={`--d:${i * 0.1}s`} id={s.name === 'Nicole H.' ? 'Nicole-h.' : undefined}>
+            <svg class="t-card__q" viewBox="0 0 40 30" aria-hidden="true"><path d="M0 30V17C0 7 6 1 16 0l1 4c-6 1-9 5-9 11h8v15H0Zm23 0V17C23 7 29 1 39 0l1 4c-6 1-9 5-9 11h8v15H23Z" fill="currentColor" /></svg>
+            <blockquote class:list={['t-card__text', { 't-card__text--long': s.text.join('').length > 700 }]}>
+              {s.text.map((p) => <p>{p}</p>)}
+            </blockquote>
+            <figcaption>{s.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="center testimonials__more reveal">
+        <a class="btn btn--ghost" href={url(`${L}/erfahrungsberichte/`)}>weitere Testimonials <Arrow /></a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Kontakt ===== -->
+  <section class="section bg-cream2" id="kontakt">
+    <div class="wrap split split--wide-text">
+      <div class="reveal">
+        <p class="eyebrow">Kontakt</p>
+        <h2>Lassen sie uns sprechen</h2>
+        <ContactForm />
+      </div>
+      <aside class="contact-aside reveal" style="--d:.1s">
+        <dl>
+          <dt>Telefon</dt><dd><a href={contact.phoneHref}>{contact.phoneDisplay}</a></dd>
+          <dt>E-Mail</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>
+          <dt>Adresse</dt><dd>{contact.street}<br />{contact.city}</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero { position: relative; min-height: min(100svh, 1000px); display: grid; place-items: center; overflow: hidden; color: var(--cream); padding: 7rem 0 5rem; }
+  .hero__bg { position: absolute; inset: 0; transform: scale(1.06); animation: heroZoom 14s var(--ease) forwards; }
+  @keyframes heroZoom { to { transform: scale(1); } }
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at center, rgba(34,54,42,.45), rgba(34,54,42,.72) 75%); }
+  .hero__inner { position: relative; z-index: 2; display: grid; justify-items: center; }
+  .hero__logo { width: clamp(220px, 28vw, 340px); margin-bottom: 2.5rem; }
+  .hero__title { color: var(--white); font-size: var(--fs-3xl); font-weight: 300; margin-bottom: .2em; }
+  .hero__sub { font-size: var(--fs-sm); letter-spacing: .32em; text-transform: uppercase; color: var(--sand); margin-bottom: 2.75rem; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+  .hero__ghost { --btn-bg: transparent; border-color: rgba(247,243,236,.5); color: var(--cream); }
+  .hero__ghost:hover { --btn-bg: rgba(247,243,236,.12); color: var(--white); }
+  .hero__scroll { position: absolute; left: 50%; bottom: 2rem; z-index: 2; width: 1px; height: 3.5rem; background: rgba(247,243,236,.25); overflow: hidden; }
+  .hero__scroll span { position: absolute; inset: 0; background: var(--cream); animation: scrollLine 2.4s var(--ease) infinite; }
+  @keyframes scrollLine { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(100%); } }
+
+  /* Intro */
+  .intro { overflow: hidden; }
+  :global(.intro__arc) { left: -180px; top: 30px; }
+  .intro__text { font-size: var(--fs-lg); font-weight: 300; line-height: 1.8; }
+  .intro__claim { font-size: var(--fs-xl); color: var(--forest); font-weight: 300; line-height: 1.4; margin-top: 2rem; }
+
+  /* About */
+  .about__media { position: relative; max-width: 480px; justify-self: center; width: 100%; }
+  .about__img { aspect-ratio: 4 / 5.4; }
+  .about__img :global(img) { object-position: 50% 20%; }
+  .about__badge { position: absolute; right: -1rem; bottom: 2.5rem; background: var(--white); padding: 1.1rem 1.4rem; border-radius: 14px; box-shadow: var(--shadow); font-size: .875rem; line-height: 1.4; color: var(--muted); margin: 0; }
+  .about__badge strong { color: var(--forest); font-size: 1.15rem; font-weight: 400; }
+  .about__turn { font-size: var(--fs-lg); color: var(--forest); font-weight: 400; border-left: 1px solid var(--sand); padding-left: 1.25rem; margin-block: 1.75rem; }
+  .about__edu { margin-top: 2.25rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+  .about__edu-title { font-size: .75rem; letter-spacing: .24em; text-transform: uppercase; color: var(--sage); margin-bottom: 1rem; }
+  @media (max-width: 600px) { .about__badge { right: .75rem; } }
+
+  /* Transform */
+  .transform h2 em { font-style: normal; color: var(--sage); }
+  .transform__img { aspect-ratio: 3 / 4; max-width: 460px; margin-inline: auto; }
+
+  /* Fragen */
+  .fragen { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+  @media (min-width: 760px) { .fragen { grid-template-columns: 1fr 1fr; } }
+  .fragen__item { display: flex; gap: 1.5rem; align-items: baseline; background: var(--sage-50); padding: 1.75rem 2rem; transition: background .5s var(--ease); }
+  .fragen__item:hover { background: var(--white); }
+  .fragen__item p { margin: 0; font-size: 1.0625rem; color: var(--ink); }
+  .fragen__nr { font-size: .8125rem; letter-spacing: .1em; color: var(--brass); flex: none; }
+  .fragen__outro { max-width: 40rem; margin: 3rem auto 0; font-size: var(--fs-lg); font-weight: 300; color: var(--forest); }
+
+  /* Vision */
+  .vision { position: relative; padding-block: var(--section); overflow: hidden; }
+  .vision__media { position: absolute; inset: 0; }
+  .vision__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(34,54,42,.55), rgba(34,54,42,.1)); }
+  .vision__inner { position: relative; z-index: 1; }
+  .vision__card { max-width: 36rem; background: color-mix(in srgb, var(--cream) 94%, transparent); backdrop-filter: blur(8px); padding: clamp(2rem, 5vw, 3.5rem); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+  .vision__statement { font-size: var(--fs-xl); font-weight: 300; line-height: 1.35; color: var(--forest); margin-bottom: 1.75rem; }
+  .vision__statement strong { font-weight: 400; color: var(--sage); }
+  .vision .btn { margin-top: .75rem; }
+
+  /* Testimonials */
+  .t-grid { display: grid; gap: 1.5rem; align-items: start; }
+  @media (min-width: 960px) { .t-grid { grid-template-columns: repeat(3, 1fr); } }
+  .t-card { margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 2.25rem 2rem; display: flex; flex-direction: column; gap: 1.25rem; transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
+  .t-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .t-card__q { width: 2.1rem; color: var(--sand); }
+  .t-card__text { margin: 0; font-size: .98rem; line-height: 1.75; color: var(--ink); }
+  .t-card__text p:last-child { margin-bottom: 0; }
+  .t-card figcaption { font-size: .8125rem; letter-spacing: .22em; text-transform: uppercase; color: var(--forest); padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  .testimonials__more { margin-top: 3rem; }
+
+  /* Kontakt */
+  .contact-aside dl { margin: 0; display: grid; gap: .35rem; padding: 2.25rem; background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--line); }
+  .contact-aside dt { font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--sage); margin-top: 1rem; }
+  .contact-aside dt:first-child { margin-top: 0; }
+  .contact-aside dd { margin: 0; font-size: 1.0625rem; }
+  .contact-aside a { text-decoration: none; }
+</style>

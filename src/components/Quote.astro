@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import sessel from '../assets/sessel.jpg';
+---
+<section class="quote">
+  <Image src={sessel} alt="" widths={[800, 1400, 1920]} sizes="100vw" class="quote__bg img-cover" />
+  <div class="wrap--narrow quote__inner center">
+    <p class="eyebrow reveal">… es ist eine Entscheidung …</p>
+    <blockquote class="reveal" style="--d:.1s">
+      <p>„Sobald dein Geist auf ein Ziel gerichtet ist, kommt ihm vieles entgegen.“</p>
+      <footer>Johann Wolfgang von Goethe</footer>
+    </blockquote>
+  </div>
+</section>
+<style>
+  .quote { position: relative; padding-block: calc(var(--section) * 1.1); overflow: hidden; }
+  .quote__bg { position: absolute; inset: 0; opacity: .22; filter: grayscale(.3); }
+  .quote::before { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--sage-50), transparent 30%, transparent 70%, var(--sage-50)); z-index: 1; }
+  .quote { background: var(--sage-50); }
+  .quote__inner { position: relative; z-index: 2; }
+  blockquote { margin: 0; }
+  blockquote p { font-size: var(--fs-2xl); font-weight: 300; line-height: 1.3; color: var(--forest); letter-spacing: -0.01em; }
+  blockquote footer { font-size: var(--fs-sm); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  blockquote footer::before { content: '— '; }
+</style>

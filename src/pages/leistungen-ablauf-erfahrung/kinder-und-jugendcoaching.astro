@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import Arrow from '../../components/Arrow.astro';
+import { url } from '../../lib/site';
+import junge from '../../assets/kinder-junge.jpg';
+import coaching from '../../assets/kinder-coaching.jpg';
+
+const du = [
+  'Manchmal fühlst du dich überfordert und unsicher?',
+  'Du stehst vor Prüfungen und hast Angst diese zu bestehen?',
+  'Fällt es dir schwer in die Schule zu gehen?',
+  'Du denkst manchmal: "Das schaffe ich sowieso nicht?"',
+  'Es gibt Konflikte mit Freunden oder in der Familie, die dich belasten?',
+  'Du fühlst dich alleine oder hast das Gefühl, nicht verstanden zu werden?',
+  'Du bist gestresst, genervt und brauchst einfach mal eine Pause?',
+  'Du weißt nicht wohin mit all deiner Energie?',
+  'Du fühlst dich oft unsicher oder nicht stark genug?',
+];
+const eltern = [
+  'Ihr Kind geht nicht gerne zur Schule?',
+  'Ihr Kind hat Ängste?',
+  'Ihr Kind ist Antriebslos?',
+  'Ihr Kind zieht sich zurück?',
+  'Ich Kind hat kein Selbstbewusstsein?',
+  'Ihr Kind steht sich oftmals selbst im Weg?',
+  'Ihr Kind ist aggressiv?',
+];
+const methoden = [
+  { t: 'iERT', p: [
+    'Die iERT-Methode ist eine Coaching-Technik, die auf der Stimulierung der REM-Phase (Rapid Eye Movement) basiert, um emotionale Blockaden, insbesondere bei Kindern und Jugendlichen, zu lösen. Sie ist eine Weiterentwicklung von EMDR (Eye Movement Desensitization and Reprocessing) und EMI (Eye Movement Integration) und zielt darauf ab, belastende Emotionen, die mit bestimmten Erlebnissen oder Fächern verknüpft sind, zu verarbeiten und zu neutralisieren.',
+    'iERT setzt an, wo emotionale Blockaden entstehen, also im limbischen System des Gehirns.',
+    'iERT ist eine wirkungsvolle Methode, um emotionale Blockaden, die das Lernen oder den Alltag beeinträchtigen, aufzulösen und Kindern und Jugendlichen zu helfen, ihr volles Potenzial zu entfalten.' ] },
+  { t: 'EFT', p: [
+    'Die EFT-Methode, auch bekannt als Emotional Freedom Techniques oder Klopfakupressur, ist eine Technik, die darauf abzielt, Stress, negative Emotionen und körperliche Beschwerden durch Beklopfen bestimmter Akupunkturpunkte zu lindern. Diese Technik basiert auf der Annahmen, dass negative Emotionen durch Blockaden im Energiefluss verursacht werden (Gary Craig) Der Energiefluss wird durch das "Beklopfen" bestimmter Meridianpunkte und Affirmationen wiederhergestellt und die Beschwerden reduziert bspw. bei Liebeskummer.' ] },
+  { t: 'Mentales Training', p: [
+    'Mentaltraining für Kinder ist ein Prozess, der Kindern hilft, ihre mentale Stärke zu entwickeln und zu nutzen. Gedanken und Gefühle haben einen großen Einfluss auf unsere Handlungen und unser Wohlbefinden haben. Durch verschiedene Techniken und Übungen lernen Kinder, ihre Gedanken und Emotionen positiv zu beeinflussen und ihre Ziele zu erreichen.' ] },
+];
+---
+<Base title="Kinder- und Jugendcoaching">
+  <PageHero eyebrow="Leistungen" title="Kinder- und Jugendcoaching" titleTag="h1" />
+
+  <section class="section">
+    <div class="wrap kj-grid">
+      <div class="card kj-card reveal">
+        <p class="eyebrow">Für dich</p>
+        <h2>Kennst Du das?</h2>
+        <ul class="list-check">{du.map((d) => <li>{d}</li>)}</ul>
+        <p class="lead">Wenn ja, bist du nicht allein. Gemeinsam schauen wir an, was dich belastet und finden Wege um wieder Kraft, Klarheit und Leichtigkeit in deinen Alltag zu bringen.</p>
+        <p>Du hast die Chance, dich selbst besser kennenzulernen und Lösungen zu entwickeln, die dich stärken.</p>
+      </div>
+      <div class="kj-side">
+        <div class="img-arch kj-img reveal" style="--d:.1s">
+          <Image src={coaching} alt="Coaching-Gespräch mit einer Jugendlichen" widths={[500, 900]} sizes="(min-width: 900px) 40vw, 90vw" class="img-cover" />
+        </div>
+        <div class="card kj-card kj-card--sage reveal" style="--d:.15s">
+          <p class="eyebrow">Für Eltern</p>
+          <h2>Nehmen Sie wahr ....?</h2>
+          <ul class="list-check">{eltern.map((d) => <li>{d}</li>)}</ul>
+          <p class="lead">Wünschen Sie sich eine dauerhafte Verbesserung für ihr Kind?</p>
+          <a class="btn" href={url('/kontakt/')}>Kontakt <Arrow /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-cream2">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow reveal">Methoden</p>
+        <h2 class="reveal" style="--d:.1s">Methoden im Kinder- und Jugendcoaching</h2>
+        <p class="lead reveal" style="--d:.15s">Die zum Einsatz kommenden Methoden sind unter anderem iERT, EFT, Mentaltraining, Systemische Aufstellung &amp; NLP Formate.</p>
+      </div>
+      <div class="m-layout">
+        <div class="m-list">
+          {methoden.map((m, i) => (
+            <article class="m-item reveal" style={`--d:${i * 0.08}s`}>
+              <span class="m-item__nr">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{m.t}</h3>
+                {m.p.map((p) => <p>{p}</p>)}
+              </div>
+            </article>
+          ))}
+        </div>
+        <div class="img-soft m-img reveal">
+          <Image src={junge} alt="Junge mit Hut, nachdenklich" widths={[300, 606]} sizes="(min-width: 900px) 25vw, 60vw" class="img-cover" />
+        </div>
+      </div>
+    </div>
+  </section>
+  <CTA />
+</Base>
+<style>
+  .kj-grid { display: grid; gap: 2rem; align-items: start; }
+  @media (min-width: 960px) { .kj-grid { grid-template-columns: 1fr 1fr; } }
+  .kj-card h2 { font-size: var(--fs-xl); }
+  .kj-card--sage { background: var(--sage-50); }
+  .kj-side { display: grid; gap: 2rem; }
+  .kj-img { aspect-ratio: 5 / 4; border-radius: 999px 999px 18px 18px / 600px 600px 18px 18px; }
+  .m-layout { display: grid; gap: 3rem; align-items: start; }
+  @media (min-width: 960px) { .m-layout { grid-template-columns: 1fr 320px; } .m-img { position: sticky; top: 7rem; } }
+  .m-item { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem; padding: 2rem 0; border-top: 1px solid var(--line); }
+  .m-item h3 { font-size: 1.75rem; }
+  .m-item__nr { font-size: .8125rem; letter-spacing: .15em; color: var(--brass); padding-top: .6rem; }
+  .m-img { aspect-ratio: 606 / 1300; max-width: 320px; }
+</style>

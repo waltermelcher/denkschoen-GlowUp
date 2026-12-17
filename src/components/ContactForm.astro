@@ -1,0 +1,63 @@
+---
+import Arrow from './Arrow.astro';
+import { url, contact } from '../lib/site';
+---
+<form class="cform" data-cform novalidate>
+  <div class="cform__row">
+    <label class="field">
+      <span>Name*</span>
+      <input name="name" type="text" autocomplete="name" required />
+      <small class="field__err">Dieses Feld ist erforderlich.</small>
+    </label>
+    <label class="field">
+      <span>E-Mail</span>
+      <input name="email" type="email" autocomplete="email" />
+    </label>
+  </div>
+  <label class="field">
+    <span>Nachricht</span>
+    <textarea name="message" rows="5"></textarea>
+  </label>
+  <label class="check">
+    <input type="checkbox" name="consent" required />
+    <span>Ich bin damit einverstanden, dass diese Daten zum Zwecke der Kontaktaufnahme gespeichert und verarbeitet werden. Mir ist bekannt, dass ich meine Einwilligung jederzeit widerrufen kann.* (<a href={url('/datenschutzerklarung/')}>Datenschutzerklärung</a>)</span>
+  </label>
+  <small class="field__err field__err--consent">Dieses Feld ist erforderlich.</small>
+  <p class="cform__msg" role="status" aria-live="polite"></p>
+  <button class="btn" type="submit">Senden <Arrow /></button>
+</form>
+<script define:vars={{ email: contact.email }}>
+  document.querySelectorAll('[data-cform]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const name = String(f.get('name') || '').trim();
+      const consent = f.get('consent');
+      form.classList.toggle('err-name', !name);
+      form.classList.toggle('err-consent', !consent);
+      const msg = form.querySelector('.cform__msg');
+      if (!name || !consent) { msg.textContent = 'Bitte füllen Sie alle erforderlichen Felder aus.'; return; }
+      const body = `${f.get('message') || ''}\n\n${name}${f.get('email') ? ' · ' + f.get('email') : ''}`;
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent('Anfrage über denkschoen.de – ' + name)}&body=${encodeURIComponent(body)}`;
+      msg.textContent = 'Ihr E-Mail-Programm wird geöffnet …';
+    });
+  });
+</script>
+<style>
+  .cform { display: grid; gap: 1.4rem; }
+  .cform__row { display: grid; gap: 1.4rem; }
+  @media (min-width: 640px) { .cform__row { grid-template-columns: 1fr 1fr; } }
+  .field { display: grid; gap: .45rem; }
+  .field > span { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .field input, .field textarea {
+    font: inherit; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--sage-300);
+    padding: .65rem 0; border-radius: 0; transition: border-color .3s var(--ease); resize: vertical;
+  }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--forest); }
+  .check { display: flex; gap: .85rem; align-items: flex-start; font-size: .875rem; line-height: 1.6; color: var(--muted); }
+  .check input { accent-color: var(--forest); width: 1.1rem; height: 1.1rem; margin-top: .2rem; flex: none; }
+  .field__err { display: none; color: #9a4b3c; font-size: .8125rem; }
+  .err-name .field__err:not(.field__err--consent), .err-consent .field__err--consent { display: block; }
+  .cform__msg { margin: 0; font-size: .875rem; color: var(--sage-600); min-height: 1em; }
+  .cform .btn { justify-self: start; }
+</style>

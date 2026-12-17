@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Arrow from '../components/Arrow.astro';
+import { contact } from '../lib/site';
+import buero from '../assets/kontakt-berge.jpg';
+---
+<Base title="Kontakt" overlayHeader>
+  <PageHero eyebrow="Kostenloses Erstgespräch" title="Kontakt" image={buero} imageAlt="Alpental mit Bergen und Wolken" />
+  <section class="section">
+    <div class="wrap split split--wide-text k-split">
+      <div class="reveal">
+        <p class="eyebrow">Nachricht</p>
+        <h2>Schreiben Sie mir</h2>
+        <ContactForm />
+      </div>
+      <aside class="k-info reveal" style="--d:.1s">
+        <div class="k-info__block">
+          <p class="k-info__label">fon:</p>
+          <a class="k-info__big" href={contact.phoneHref}>+49 1727247204</a>
+        </div>
+        <div class="k-info__block">
+          <p class="k-info__label">E-Mail</p>
+          <a class="k-info__big" href={`mailto:${contact.email}`}>{contact.email}</a>
+        </div>
+        <div class="k-info__block">
+          <p class="k-info__label">Adresse:</p>
+          <p class="k-info__big">{contact.street}<br />{contact.city}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="section bg-cream2">
+    <div class="wrap">
+      <div class="k-map reveal">
+        <svg class="k-map__lines" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 220 C120 180 180 260 300 200 S480 90 600 130" /><path d="M0 120 C140 140 220 60 330 90 S500 210 600 180" />
+          <path d="M80 0 C110 90 60 180 140 300" /><path d="M420 0 C390 100 470 200 430 300" />
+        </svg>
+        <div class="k-map__card">
+          <svg viewBox="0 0 24 24" class="k-map__pin" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          <h2>Wegbeschreibung</h2>
+          <p>Anschrift: 75378 Bad Liebenzell<br />Münklinger Str. 25</p>
+          <a class="btn" href={contact.mapsUrl} target="_blank" rel="noopener">Route planen <Arrow /></a>
+          <p class="k-map__note">Die Karte öffnet sich bei Google Maps in einem neuen Fenster – es werden vorher keine Daten an Dritte übertragen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .k-split { align-items: start; }
+  .k-info { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .k-info__block { padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
+  .k-info__label { font-size: .75rem; letter-spacing: .24em; text-transform: uppercase; color: var(--sage); margin-bottom: .4rem; }
+  .k-info__big { font-size: var(--fs-lg); font-weight: 300; color: var(--forest); text-decoration: none; margin: 0; overflow-wrap: anywhere; }
+  .k-map { position: relative; min-height: 420px; border-radius: var(--radius-lg); overflow: hidden; background: var(--sage-50); display: grid; place-items: center; padding: 3rem 1.5rem; }
+  .k-map__lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .k-map__lines path { fill: none; stroke: var(--sage-300); stroke-width: 1; opacity: .7; }
+  .k-map__card { position: relative; background: var(--white); padding: 2.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow); text-align: center; max-width: 30rem; }
+  .k-map__card h2 { font-size: var(--fs-xl); }
+  .k-map__pin { width: 2.5rem; color: var(--brass); margin: 0 auto 1rem; display: block; }
+  .k-map__note { font-size: .8125rem; color: var(--muted); margin: 1.25rem 0 0; }
+</style>

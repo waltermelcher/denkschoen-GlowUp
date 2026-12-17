@@ -1,0 +1,26 @@
+---
+import Arrow from './Arrow.astro';
+import Arc from './Arc.astro';
+import { url } from '../lib/site';
+interface Props { title?: string; text?: string; label?: string; href?: string }
+const { title = 'Sind sie bereit, den ersten Schritt in Richtung Veränderung zu gehen?', text, label = 'Kontakt', href = '/kontakt/' } = Astro.props;
+---
+<section class="cta bg-forest">
+  <Arc class="cta__arc" size={560} rotate={20} />
+  <div class="wrap cta__inner">
+    <div>
+      <p class="eyebrow reveal">Kostenloses Erstgespräch</p>
+      <h2 class="reveal" style="--d:.1s">{title}</h2>
+      {text && <p class="reveal" style="--d:.15s">{text}</p>}
+    </div>
+    <a class="btn btn--light reveal" style="--d:.2s" href={url(href)}>{label} <Arrow /></a>
+  </div>
+</section>
+<style>
+  .cta { position: relative; overflow: hidden; padding-block: calc(var(--section) * .8); }
+  .cta__inner { position: relative; z-index: 1; display: grid; gap: 2rem; align-items: end; }
+  .cta h2 { font-size: var(--fs-2xl); max-width: 36rem; margin: 0; }
+  .cta p:not(.eyebrow) { margin-top: 1rem; color: rgba(247,243,236,.8); max-width: 36rem; }
+  :global(.cta__arc) { right: -120px; bottom: -220px; color: var(--sand); opacity: .35; }
+  @media (min-width: 900px) { .cta__inner { grid-template-columns: 1fr auto; } }
+</style>
